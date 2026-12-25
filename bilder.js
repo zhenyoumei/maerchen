@@ -1,0 +1,71 @@
+/* Alle Zeichnungen der Website als SVG */
+{
+  const sym = (inner) => `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
+  window.BILD = {
+    gold: sym(`<path d="M14 66 L26 36 L52 24 L78 34 L90 62 L74 82 L28 84Z" fill="#f0b323"/><path d="M26 36 L52 24 L78 34 L56 48Z" fill="#ffdc6b"/><path d="M56 48 L78 34 L90 62 L74 82 L58 66Z" fill="#c9860f"/><path d="M14 66 L26 36 L56 48 L58 66 L28 84Z" fill="#eeae1e"/>`),
+    pferd: sym(`<g fill="#8a4b2a"><path d="M22 46 Q24 38 38 39 L58 40 L70 20 L74 12 L78 19 Q88 24 93 34 Q92 41 85 40 L78 36 L74 52 Q72 62 64 64 L36 63 Q22 62 22 46Z"/><path d="M26 56 L25 74 L28 90 L34 90 L33 74 L39 60Z"/><path d="M58 60 L62 76 L61 90 L67 90 L69 75 L72 56Z"/></g><path d="M37 60 L41 74 L39 90 L45 90 L47 74 L46 60ZM52 60 L52 76 L50 90 L56 90 L58 76 L60 60Z" fill="#6a3519"/><path d="M74 12 Q60 18 54 40 L61 42 Q64 26 75 19Z" fill="#33201a"/><path d="M23 44 Q10 48 12 72 Q18 66 19 58 Q24 54 26 48Z" fill="#33201a"/><circle cx="81" cy="27" r="1.8" fill="#1c1410"/>`),
+    kuh: sym(`<path d="M12 38 Q12 32 20 32 L66 32 Q74 32 74 42 L73 62 Q60 68 40 67 L18 64 Q11 62 12 38Z" fill="#fff"/><path d="M24 32 L44 32 Q46 46 36 50 Q24 50 24 32ZM56 48 Q68 44 74 50 L73 62 Q62 66 56 60ZM12 48 Q20 50 18 64 L14 62Z" fill="#5a3726"/><path d="M17 62 L16 88 L23 88 L26 64ZM62 62 L64 88 L71 88 L72 60Z" fill="#fff"/><path d="M27 64 L28 88 L34 88 L35 65ZM53 65 L54 88 L60 88 L61 64Z" fill="#d9d2c8"/><path d="M36 66 Q44 77 51 66Z" fill="#f0a49a"/><path d="M68 30 Q70 22 80 22 Q90 22 91 32 L93 44 Q93 52 85 52 Q77 52 75 44Z" fill="#5a3726"/><path d="M77 45 Q85 38 93 45 Q93 53 85 53 Q77 53 77 45Z" fill="#f0b8ac"/><path d="M72 24 Q66 18 70 12 Q72 19 78 22ZM87 22 Q94 19 95 12 Q99 20 91 26Z" fill="#e9dcb4"/><path d="M69 28 Q60 26 60 32 Q66 35 71 33Z" fill="#5a3726"/><circle cx="80" cy="33" r="1.9" fill="#fff"/><circle cx="82" cy="47" r="1.3" fill="#7a3a30"/><circle cx="88" cy="47" r="1.3" fill="#7a3a30"/><path d="M12 36 Q5 44 8 64" stroke="#5a3726" stroke-width="2.5" fill="none"/>`),
+    schwein: sym(`<path d="M12 52 Q12 32 40 32 L62 34 Q68 28 74 27 L75 35 Q86 40 88 50 L93 51 L93 61 L86 62 Q80 72 66 73 L34 74 Q12 72 12 52Z" fill="#f2a59d"/><path d="M12 52 Q14 66 34 68 L66 68 Q80 67 86 62 Q80 72 66 73 L34 74 Q12 72 12 52Z" fill="#dd857f"/><path d="M24 68 L25 86 L33 86 L35 70ZM60 70 L62 86 L70 86 L71 68Z" fill="#f2a59d"/><path d="M38 72 L39 86 L46 86 L47 72ZM50 72 L51 86 L57 86 L59 72Z" fill="#dd857f"/><path d="M62 34 Q66 26 75 26 L75 38 Q68 42 62 34Z" fill="#cf726d"/><circle cx="79" cy="46" r="2" fill="#40201e"/><path d="M89 51 L93 51 L93 61 L89 61Z" fill="#cf726d"/><path d="M12 48 Q4 46 6 40 Q10 36 11 42 Q9 46 4 42" stroke="#dd857f" stroke-width="2.5" fill="none"/>`),
+    gans: sym(`<path d="M10 56 Q26 60 40 48 Q56 40 64 50 Q66 38 64 26 Q63 12 74 11 Q84 11 84 21 L83 27 Q78 29 76 34 Q78 48 77 58 Q74 78 50 78 Q24 78 10 56Z" fill="#fff"/><path d="M18 60 Q36 62 48 52 Q60 50 60 60 Q54 72 38 70 Q26 68 18 60Z" fill="#cfdde2"/><path d="M83 17 L96 23 L83 27Z" fill="#ef8a26"/><circle cx="77" cy="18" r="1.9" fill="#20282b"/><path d="M46 77 L45 88 L38 91 L54 91 L50 88 L51 77ZM60 76 L60 88 L54 91 L69 91 L65 88 L65 74Z" fill="#ef8a26"/>`),
+    stein: sym(`<path d="M8 74 Q8 52 30 48 Q52 48 54 72 Q50 84 30 84 Q10 84 8 74Z" fill="#8f979b"/><path d="M14 66 Q18 52 32 51 Q44 52 47 62 Q30 56 14 66Z" fill="#bcc4c6"/><path d="M44 80 L50 42 L82 32 L92 40 L88 74 L56 84Z" fill="#6d777d"/><path d="M50 42 L82 32 L92 40 L60 51Z" fill="#a9b3b7"/><path d="M60 51 L92 40 L88 74 L56 84Z" fill="#566066"/>`),
+    nichts: sym(`<circle cx="50" cy="50" r="17" fill="#ffd34d"/><g stroke="#ffd34d" stroke-width="5" stroke-linecap="round"><path d="M50 12V22M50 78V88M12 50H22M78 50H88M23 23l7 7M70 70l7 7M77 23l-7 7M30 70l-7 7"/></g>`),
+
+    /* Zeichen für die Märchen */
+    haus: sym(`<path d="M22 46 H78 V86 H22Z" fill="#f6e2c4"/><path d="M58 46 H78 V86 H58Z" fill="#dcbf97"/><path d="M12 50 L50 16 L88 50Z" fill="#c8322c"/><path d="M50 16 L88 50 H62Z" fill="#9c211e"/><path d="M42 62 H56 V86 H42Z" fill="#6b3c22"/><path d="M27 56 H37 V67 H27ZM63 56 H73 V67 H63Z" fill="#ffd34d"/><path d="M62 20 H71 V34 L62 27Z" fill="#7d4a35"/>`),
+    ei: sym(`<path d="M42 12 Q68 22 68 56 Q66 84 42 84 Q18 84 16 56 Q17 22 42 12Z" fill="#fff"/><path d="M42 84 Q66 84 68 56 Q68 36 60 24 Q62 64 26 78 Q33 84 42 84Z" fill="#d6dfe2"/><path d="M30 42 q5 -6 9 0 q3 8 -4 11 q-9 -2 -5 -11ZM46 58 q4 -3 6 2 q0 6 -4 6 q-5 -3 -2 -8Z" fill="#b41f24"/><g fill="none" stroke="#e0a526" stroke-width="6"><circle cx="78" cy="46" r="9"/><path d="M78 55 V88 M78 76 H89 M78 86 H87"/></g>`),
+    krug: sym(`<path d="M24 34 H66 L70 82 Q46 92 20 82Z" fill="#4e7fa0"/><path d="M52 34 H66 L70 82 Q62 86 54 87Z" fill="#365f7c"/><path d="M67 44 Q88 42 86 60 Q84 74 69 72" fill="none" stroke="#365f7c" stroke-width="7"/><path d="M20 34 Q18 20 32 23 Q38 12 48 20 Q60 14 64 24 Q74 26 69 36 Q66 42 60 37 Q56 50 50 38 Q36 42 32 37 Q24 42 20 34Z" fill="#fff"/><path d="M32 54 H56 M30 64 H57" stroke="#a9cbdd" stroke-width="3"/>`),
+    hahn: sym(`<path d="M22 28 Q4 34 8 60 Q14 50 22 50 Q12 60 18 72 Q22 60 32 58Z" fill="#1f6d63"/><path d="M20 44 Q34 56 48 46 Q54 40 54 26 L70 24 Q76 48 68 62 Q58 76 42 74 Q24 70 20 44Z" fill="#c4562a"/><path d="M34 54 Q48 56 56 48 Q56 66 42 66 Q34 62 34 54Z" fill="#8d3517"/><path d="M53 30 Q52 16 63 16 Q73 17 72 30Z" fill="#e58a3a"/><path d="M53 19 Q50 9 57 12 Q59 4 64 10 Q71 6 70 18 Q62 14 53 19ZM68 30 Q74 32 71 40 Q65 38 66 31Z" fill="#d3242a"/><path d="M72 21 L84 26 L72 29Z" fill="#f2b21b"/><circle cx="65" cy="22" r="1.9" fill="#1c1410"/><path d="M44 73 V88 M54 72 V88 M38 89 H50 M49 89 H61" stroke="#e0a526" stroke-width="3.5"/>`),
+    kappe: sym(`<path d="M50 10 Q78 16 78 48 Q88 66 90 88 H10 Q12 66 22 48 Q22 16 50 10Z" fill="#d3242a"/><path d="M50 10 Q78 16 78 48 Q88 66 90 88 H64 Q76 50 50 10Z" fill="#9f161c"/><path d="M50 26 Q66 28 66 46 Q64 62 50 63 Q36 62 34 46 Q34 28 50 26Z" fill="#5a2a1b"/><path d="M50 32 Q62 34 61 46 Q60 58 50 59 Q40 58 39 46 Q38 34 50 32Z" fill="#f7d3b8"/><circle cx="45" cy="46" r="1.8" fill="#2a1713"/><circle cx="55" cy="46" r="1.8" fill="#2a1713"/><path d="M46 52 Q50 55 54 52" stroke="#a5443a" stroke-width="1.8" fill="none"/><path d="M44 66 L50 70 L56 66 L56 76 L50 71 L44 76Z" fill="#fff"/>`),
+    rose: sym(`<path d="M50 52 Q46 74 54 94" stroke="#2f6b3d" stroke-width="5" fill="none"/><path d="M51 74 Q66 58 82 68 Q70 82 51 78ZM49 68 Q32 60 20 72 Q34 82 49 74Z" fill="#3f8a4e"/><path d="M52 86 l8 -2 l-7 -4Z" fill="#2f6b3d"/><path d="M50 8 Q72 8 76 28 Q78 52 50 56 Q22 52 24 28 Q28 8 50 8Z" fill="#e0566c"/><path d="M24 28 Q40 30 50 46 Q60 30 76 28 Q78 52 50 56 Q22 52 24 28Z" fill="#b92f49"/><path d="M50 16 Q62 17 61 28 Q58 36 50 35 Q41 34 42 26 Q46 22 52 26" fill="none" stroke="#8d1a33" stroke-width="3.5" stroke-linecap="round"/>`),
+    vogel: sym(`<path d="M4 80 Q40 70 96 78" stroke="#4a3526" stroke-width="6" fill="none"/><path d="M72 78 Q82 64 92 66 Q88 78 74 80Z" fill="#3f8a4e"/><path d="M8 74 Q24 56 34 40 Q42 22 60 22 Q74 24 74 40 Q74 66 48 70 Q34 70 26 66Z" fill="#2f9aa8"/><path d="M8 74 Q24 56 34 42 Q54 44 54 58 Q46 68 26 66Z" fill="#17606f"/><path d="M60 46 Q74 46 74 40 Q74 62 54 69 Q62 58 60 46Z" fill="#f2b21b"/><path d="M73 32 L86 37 L73 41Z" fill="#33201a"/><circle cx="64" cy="33" r="2.4" fill="#fff"/><circle cx="64.6" cy="33" r="1.4" fill="#111"/><path d="M48 69 V76 M55 68 V76" stroke="#33201a" stroke-width="2.5"/>`),
+
+    /* Startseite: Abendwald, Bremer Stadtmusikanten vor dem Mond, Rotkäppchen auf dem Weg */
+    wald: (() => {
+      const tanne = (x, y, h, f) => { const w = h * .34; return `<path fill="${f}" d="M${x} ${y - h} l${w * .5} ${h * .34} h-${w * .2} l${w * .5} ${h * .3} h-${w * .24} l${w * .56} ${h * .3} h-${w * .95} v${h * .08} h-${w * .24} v-${h * .08} h-${w * .95} l${w * .56} -${h * .3} h-${w * .24} l${w * .5} -${h * .3} h-${w * .2}Z"/>`; };
+      const reihe = (n, y, h, f, s) => Array.from({ length: n }, (_, i) => tanne(i * (1400 / (n - 1)), y + (i * 37 % 19), h * (.72 + (i * s % 10) / 22), f)).join("");
+      return `<svg viewBox="0 0 1400 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9806c"/><stop offset="1" stop-color="#fbd3a6"/></linearGradient></defs>
+      <rect width="1400" height="620" fill="url(#hw)"/>
+      <circle cx="1010" cy="250" r="168" fill="#fff1cf"/>
+      ${reihe(30, 430, 120, "#c77f74", 7)}<path d="M0 420 H1400 V620 H0Z" fill="#c77f74"/>
+      ${reihe(24, 490, 160, "#5d6f70", 3)}<path d="M0 480 Q500 440 1400 490 V620 H0Z" fill="#5d6f70"/>
+      <path d="M640 620 Q740 440 1010 402 Q1240 430 1400 520 V620Z" fill="#17474a"/>
+      <g fill="#0b2b2f">
+        <path d="M918 330 Q922 318 940 318 L1058 316 L1078 288 L1072 262 L1083 268 L1088 260 L1096 284 Q1112 296 1122 314 Q1120 326 1108 324 L1094 316 L1084 342 Q1080 352 1070 354 L1074 408 H1062 L1054 358 L1048 408 H1036 L1036 358 L956 358 L950 408 H938 L938 362 L932 408 H920 L922 356 Q914 346 918 330Z"/>
+        <path d="M919 334 Q906 350 910 384" stroke="#0b2b2f" stroke-width="5" fill="none"/>
+        <path d="M952 318 L956 290 Q954 266 974 264 L1026 262 L1040 244 Q1052 238 1062 250 L1074 256 Q1074 264 1064 265 L1052 268 L1046 284 L1050 318 H1042 L1036 290 L1032 318 H1024 L1022 288 L976 290 L970 318 H962 L964 294 L960 318Z"/><path d="M1038 246 Q1028 250 1032 266 L1042 260Z"/><path d="M956 276 Q940 268 938 250" stroke="#0b2b2f" stroke-width="5" fill="none"/>
+        <path d="M978 264 Q974 238 990 230 L1012 226 L1014 210 L1021 216 L1029 215 L1035 209 L1037 224 Q1035 236 1024 237 L1024 263 H1018 L1012 246 L996 248 L990 264Z"/><path d="M980 246 Q962 236 968 212" stroke="#0b2b2f" stroke-width="5" fill="none"/>
+        <path d="M986 226 Q966 214 970 190 Q980 186 988 200 Q1002 204 1006 190 L1008 176 Q1012 168 1020 172 L1030 178 L1021 182 Q1024 204 1012 216 L1006 226 L1002 218 L998 227Z"/><path d="M1007 175 Q1004 165 1010 168 Q1012 160 1017 166 Q1022 164 1021 172Z"/>
+      </g>
+      ${[0, 70, 150, 215, 300, 370].map((x, i) => tanne(x, 600, 190 - (i * 53 % 70), "#0f3b40")).join("")}
+      ${[1240, 1310, 1385].map((x, i) => tanne(x, 610, 300 + i * 40, "#0f3b40")).join("")}
+      <path d="M0 566 Q300 520 700 560 T1400 560 V620 H0Z" fill="#0f3b40"/>
+      <path d="M560 620 Q640 566 588 536 Q560 516 612 500 L640 502 Q600 520 640 540 Q700 572 700 620Z" fill="#f3b48b"/>
+      <g transform="translate(618 466)"><path d="M16 0 Q30 4 30 20 Q42 44 42 74 H-8 Q-8 44 4 20 Q4 4 16 0Z" fill="#d3242a"/><path d="M16 0 Q30 4 30 20 Q42 44 42 74 H26 Q32 30 16 0Z" fill="#9f161c"/><path d="M2 74 v12 h9 v-12ZM21 74 v12 h9 v-12Z" fill="#33201a"/><path d="M36 48 h20 l-3 15 h-14Z" fill="#e0a526"/><path d="M38 48 Q46 32 54 48" stroke="#e0a526" stroke-width="3" fill="none"/></g>
+      </svg>`;
+    })(),
+
+    /* Hans im Glück: Weg nach Hause */
+    hansweg: `<svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><linearGradient id="hh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbfe0"/><stop offset="1" stop-color="#e5f3e9"/></linearGradient></defs>
+      <rect width="1400" height="520" fill="url(#hh)"/>
+      <circle cx="1120" cy="96" r="50" fill="#ffd34d"/>
+      <g fill="#fff"><path d="M690 120 q8 -34 44 -26 q22 -32 56 -6 q38 -6 38 32Z"/><path d="M1220 176 q6 -26 36 -20 q20 -26 48 -2 q28 0 28 22Z"/></g>
+      <path d="M0 330 Q240 210 520 300 Q760 190 1010 290 Q1230 220 1400 290 V520 H0Z" fill="#a9d2b4"/>
+      <path d="M0 380 Q340 290 700 360 Q1040 280 1400 350 V520 H0Z" fill="#74b072"/>
+      <path d="M1010 340 Q1080 340 1060 362 Q1010 384 900 392 Q740 408 830 446 Q900 480 820 520 H480 Q640 470 640 440 Q620 396 830 378 Q980 362 1010 340Z" fill="#f2d79a"/>
+      <g transform="translate(985 250)"><path d="M10 46 H86 V92 H10Z" fill="#fff4dc"/><path d="M62 46 H86 V92 H62Z" fill="#e2c79d"/><path d="M0 50 L30 10 H72 L98 50Z" fill="#c8322c"/><path d="M72 10 L98 50 H70Z" fill="#96211d"/><path d="M34 62 H50 V92 H34Z" fill="#6b3c22"/><path d="M16 60 h11 v11 h-11Z" fill="#6fbfe0"/><path d="M58 2 h10 v14 h-10Z" fill="#7d4a35"/></g>
+      <g transform="translate(1130 322)"><path d="M0 26 H64 V62 Q32 74 0 62Z" fill="#9aa4a6"/><path d="M42 26 H64 V62 Q54 67 42 69Z" fill="#747f83"/><ellipse cx="32" cy="26" rx="32" ry="8" fill="#c5cdce"/><ellipse cx="32" cy="26" rx="23" ry="5" fill="#2b4650"/><path d="M4 26 V-18 M60 26 V-18" stroke="#6b3c22" stroke-width="5"/><path d="M-8 -14 L32 -38 L72 -14Z" fill="#8a4b2a"/></g>
+      <path d="M0 440 Q240 400 520 470 L470 520 H0Z" fill="#3f8a4e"/><path d="M900 520 Q1100 430 1400 440 V520Z" fill="#3f8a4e"/>
+      <g fill="#2f6b3d"><path d="M1270 440 v-54 h12 v54Z"/><circle cx="1276" cy="350" r="48"/></g><path d="M1240 332 a44 44 0 0 1 60 -22 a50 50 0 0 0 -60 22Z" fill="#5da862"/>
+      <g transform="translate(600 214)">
+        <path d="M44 190 L22 262 H8 L4 272 H38 L68 206Z" fill="#33465a"/><path d="M62 190 L92 226 L108 266 L100 274 H136 L132 262 L122 258 L108 214 L88 184Z" fill="#46607a"/>
+        <path d="M38 98 Q64 86 88 100 L94 194 Q64 206 36 194Z" fill="#c8322c"/><path d="M72 94 Q82 95 88 100 L94 194 Q84 200 72 201Z" fill="#96211d"/>
+        <path d="M46 36 Q66 26 86 38 L90 58 L97 66 L89 70 Q88 90 68 92 Q48 90 46 70Z" fill="#f7cfae"/><path d="M42 48 Q42 28 64 26 L60 44 Q54 50 53 64 L46 68Z" fill="#e2a83a"/>
+        <path d="M34 40 Q62 20 104 40 Q70 34 34 40Z" fill="#2f6b3d"/><path d="M46 34 Q52 8 74 12 Q88 16 86 32 Q66 26 46 34Z" fill="#3f8a4e"/><path d="M52 24 Q36 6 26 8 Q34 22 50 32Z" fill="#fff"/>
+        <circle cx="79" cy="54" r="3" fill="#2a1713"/><path d="M72 74 Q80 81 88 73" stroke="#a5443a" stroke-width="3" fill="none"/><circle cx="68" cy="68" r="6" fill="#f0a08c"/>
+        <path d="M-34 84 Q-52 40 -14 30 Q22 28 30 62 Q34 96 4 104 Q-24 106 -34 84Z" fill="#f0b323"/><path d="M-30 58 Q-24 34 4 34 Q16 40 6 48 Q-16 46 -30 58Z" fill="#ffe08a"/><path d="M-36 78 Q0 66 32 72 Q32 100 4 106 Q-28 106 -36 78Z" fill="#fff"/><path d="M4 70 Q32 70 32 72 Q32 100 4 106Z" fill="#d6dfe2"/>
+        <path d="M52 104 Q30 122 24 98 L34 92 Q42 108 62 102 L76 118 Q60 134 46 128Z" fill="#e5493f"/><circle cx="28" cy="94" r="9" fill="#f7cfae"/>
+      </g></svg>`
+  };
+}
