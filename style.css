@@ -127,3 +127,7 @@ h3{font-size:21px;line-height:1.3;margin:0}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{.leiste,.sprung,.rand,#karte,.held>svg{display:none!important}.held{min-height:0;background:none}}
 @media(min-width:641px) and (max-width:900px){#held-start>svg{width:125vw;left:-25vw}#held-start p{max-width:15em}.leiste .topf span[lang]{display:none}}
+.stimmwahl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:14px 0 0;font-size:.9rem}
+.stimmwahl[hidden]{display:none}
+.stimmwahl select{font:inherit;padding:6px 8px;max-width:100%;border:1px solid currentColor;border-radius:6px;background:transparent;color:inherit}
+.stimmwahl option{color:#222;background:#fff}

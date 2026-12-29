@@ -45,22 +45,47 @@ const absatz = o => o.split("\n").map(z => {
 
 /* ---------- Vorlesen ---------- */
 const kannReden = "speechSynthesis" in window;
-let redeNr = 0;
-const deStimme = () => speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)).sort((a, b) => (/natural|google|premium|enhanced/i.test(b.name)) - (/natural|google|premium|enhanced/i.test(a.name)))[0];
-if (kannReden) speechSynthesis.getVoices();
-const still = () => { redeNr++; if (kannReden) speechSynthesis.cancel(); $$(".abs.liest").forEach(a => { a.classList.remove("liest"); $("[data-hoer]", a).textContent = "▶ Anhören 聽"; }); };
+let redeNr = 0, reden = [];
+/* Natürliche Stimmen zuerst; Spaßstimmen von Apple und einfache Stimmen zuletzt */
+const guete = v => (/natural/i.test(v.name) ? 50 : /premium/i.test(v.name) ? 40 : /enhanced|erweitert|siri/i.test(v.name) ? 30 : /google/i.test(v.name) ? 20 : /^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley)\b/i.test(v.name) ? 0 : 10) + (/^de[-_]DE/i.test(v.lang) ? 5 : 0);
+const deStimmen = () => kannReden ? speechSynthesis.getVoices().filter(v => /^de(?:[-_]|$)/i.test(v.lang)).sort((a, b) => guete(b) - guete(a)) : [];
+const gewaehlt = () => { try { return localStorage.getItem("mk:stimme") || ""; } catch { return ""; } };
+const deStimme = () => { const L = deStimmen(), g = gewaehlt(); return L.find(v => v.voiceURI === g) || L[0]; };
+const stimmenListe = () => {
+  const s = $("#stimme"); if (!s) return;
+  const L = deStimmen(), v = deStimme();
+  s.innerHTML = L.map(x => `<option value="${esc(x.voiceURI)}"${x === v ? " selected" : ""}>${esc(x.name.replace(/^Microsoft /, "").replace(/ Online/, "").replace(/ - .*$/, ""))}${guete(x) >= 30 ? " ★" : ""}</option>`).join("");
+  $("#stimmwahl").hidden = !L.length;
+};
+if (kannReden) { speechSynthesis.getVoices(); speechSynthesis.addEventListener?.("voiceschanged", stimmenListe); }
+/* Grimms setzen vor wörtlicher Rede oft kein Zeichen: fürs Sprechen eine Pause ergänzen */
+const sprechtext = t => t
+  .replace(/([A-Za-zÄÖÜäöüß])\s+(?=[»›])/g, "$1: ")
+  .replace(/([.!?])([«‹]+)\s*[,.;]/g, "$1$2")
+  .replace(/([A-Za-zÄÖÜäöüß])([«‹]+)(?=\s+[a-zäöü])/g, "$1$2,")
+  .replace(/[»«›‹]/g, "").replace(/\s+/g, " ").trim();
+/* Ganze Sätze zusammen sprechen. Google-Stimmen brechen nach etwa 15 Sekunden ab, darum dort kürzer. */
+const packen = (L, max) => L.reduce((r, x) => { if (r.length && (r.at(-1) + x).length <= max) r[r.length - 1] += x; else r.push(x); return r; }, []);
+const teilen = (t, max, stufen) => t.length <= max || !stufen.length ? [t] : packen((t.match(stufen[0]) || [t]).flatMap(x => teilen(x, max, stufen.slice(1))), max);
+const stuecke = (text, max) => teilen(text, max, [/[^.!?]+(?:[.!?]+\s*|$)/g, /[^;:]+(?:[;:]+\s*|$)/g, /[^,–]+(?:[,–]+\s*|$)/g]).map(t => t.trim()).filter(Boolean);
+const still = () => { redeNr++; reden = []; if (kannReden) speechSynthesis.cancel(); $$(".abs.liest").forEach(a => { a.classList.remove("liest"); $("[data-hoer]", a).textContent = "▶ Anhören 聽"; }); };
 const rede = (text, fertig = () => {}) => {
   still(); const nr = redeNr;
   if (!kannReden) return false;
   const v = deStimme();
   if (!v && speechSynthesis.getVoices().length) return false;
-  const teile = text.match(/[^.!?;:]+[.!?;:]*[«"]?\s*/g) || [text];
-  teile.forEach((t, i) => {
-    const u = new SpeechSynthesisUtterance(t.replace(/[»«›‹]/g, ""));
-    u.lang = "de-DE"; if (v) u.voice = v; u.rate = S.langsam ? .62 : .85;
-    if (i === teile.length - 1) u.onend = () => { if (nr === redeNr) fertig(); };
-    speechSynthesis.speak(u);
+  const google = v && /google/i.test(v.name), natur = v && guete(v) >= 30;
+  const ende = () => { if (nr === redeNr) fertig(); };
+  reden = stuecke(sprechtext(text), google ? (S.langsam ? 110 : 160) : 600).map(t => {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = v ? v.lang.replace("_", "-") : "de-DE"; if (v) u.voice = v;
+    u.rate = S.langsam ? (natur ? .7 : .62) : (natur ? .92 : .85);
+    u.onerror = ende;
+    return u;
   });
+  if (!reden.length) return false;
+  reden.at(-1).onend = ende;
+  reden.forEach(u => speechSynthesis.speak(u));
   return true;
 };
 const KEINESTIMME = "這個瀏覽器沒有德語語音。請改用 Chrome、Edge 或 Safari，或在系統設定加入德語語音。";
@@ -101,6 +126,7 @@ function baue(id) {
   <section class="band" id="t-text"><h2>Der Text <span lang="zh-Hant">原文</span></h2>
     <p class="lead" style="margin-bottom:0" lang="zh-Hant">點選畫底線的字，就會出現德文和中文解釋。同一組的字（例如 <span lang="de">stieg … ab</span>）會一起亮起來。</p>
     <p class="legende zeig"><span><span class="w w-">Wort</span> <span lang="zh-Hant">生詞</span></span><span><span class="w f">Falle</span> <span lang="zh-Hant">容易誤解的字</span></span><span><span class="w a">alte Form</span> <span lang="zh-Hant">舊用法</span></span></p>
+    <p class="stimmwahl" id="stimmwahl" hidden><label for="stimme">Stimme <span lang="zh-Hant">朗讀聲音</span></label> <select id="stimme"></select> <button class="knopf" data-probe>▶ Probe <span lang="zh-Hant">試聽</span></button> <span lang="zh-Hant">有 ★ 的聲音比較自然；用 Edge 瀏覽器通常最好聽。</span></p>
     <button class="knopf voll" id="weiter" style="margin-top:16px" hidden></button>
     ${M.abschnitte.map((a, i) => `<article class="abs" id="a${i + 1}" data-n="${i + 1}"><div class="nr">${i + 1}${BILD[dingBei(i + 1).ding]}</div>
       <div><h3>${esc(a.t)} <span lang="zh-Hant">${esc(a.tz)}</span></h3><p class="o"></p></div>
@@ -114,7 +140,7 @@ function baue(id) {
 
   zeichneText(); schalter(); topf(); glossar(""); hatJetzt(1);
   const w = $("#weiter"); if (S.letzter > 1) { w.hidden = false; w.dataset.zu = S.letzter; w.innerHTML = `Weiter bei Abschnitt ${S.letzter} <span lang="zh-Hant">繼續上次的進度</span>`; }
-  nurStern = false; scrollen();
+  nurStern = false; stimmenListe(); scrollen();
 }
 const zeichneText = () => $$(".abs").forEach(a => $(".o", a).innerHTML = absatz(M.abschnitte[a.dataset.n - 1].o));
 const schalter = () => { $("#t-text").classList.toggle("zeig", S.zeig); $$("[data-schalt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.um ? !S[b.dataset.schalt] : !!S[b.dataset.schalt])); };
@@ -160,6 +186,7 @@ document.addEventListener("click", ev => {
   if ("zuk" in d) { zu(); ausloeser?.focus?.({ preventScroll: true }); }
   else if ("zhzeig" in d) { b.hidden = true; $(".z", karte).hidden = false; }
   else if (d.sag) { if (!rede(G.get(d.sag).w.replace(/\(.*?\)|,.*$|\//g, ""))) $(".meldung", karte).textContent = KEINESTIMME; }
+  else if ("probe" in d) rede(nurText(M.abschnitte[0].o).match(/^.*?[.!?]/s)?.[0] || M.titel);
   else if (d.stern) { S.stern.has(d.stern) ? S.stern.delete(d.stern) : S.stern.add(d.stern); sichern(); const an = S.stern.has(d.stern); b.setAttribute("aria-pressed", an); b.textContent = an ? "★ 已記下" : "☆ 記下來"; glossar($("#suche").value); }
   else if (d.hin) springe($("#t-" + d.hin));
   else if (d.zu) springe($("#a" + d.zu));
@@ -174,6 +201,7 @@ document.addEventListener("click", ev => {
   else if ("nurstern" in d) { nurStern = !nurStern; b.setAttribute("aria-pressed", nurStern); glossar($("#suche").value); $("#gl-auf").open = true; }
   else if (d.gl) { const x = $(`.abs .w[data-w="${d.gl}"]`); x.scrollIntoView({ block: "center", behavior: "auto" }); requestAnimationFrame(() => zeige(d.gl, x)); }
 });
+document.addEventListener("change", ev => { if (ev.target.id === "stimme") { try { localStorage.setItem("mk:stimme", ev.target.value); } catch {} still(); } });
 document.addEventListener("input", ev => { if (ev.target.id === "suche") { glossar(ev.target.value); $("#gl-auf").open = !!ev.target.value.trim(); } });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") zu(); if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList?.contains("w") && ev.target.dataset.w) { ev.preventDefault(); zeige(ev.target.dataset.w, ev.target); } });
 addEventListener("resize", zu); addEventListener("pagehide", still);
